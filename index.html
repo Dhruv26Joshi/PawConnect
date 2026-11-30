@@ -87,16 +87,15 @@
     type="text"
     id="animalSearch"
     placeholder="Search animals..."
-    oninput="searchAnimals()"
 >
 
-<select id="animalType" onchange="filterAnimals()">
+<select id="animalType">
     <option value="All">All Animals</option>
     <option value="Dog">Dogs</option>
     <option value="Cat">Cats</option>
 </select>
 
-<select id="animalStatus" onchange="filterAnimals()">
+<select id="animalStatus">
     <option value="All">All Status</option>
     <option value="Available">Available</option>
     <option value="Under Treatment">Under Treatment</option>
@@ -115,7 +114,7 @@
     </div>
 
 
-    <form class="form-card">
+    <form class="form-card" id="report-form">
         <h2>Report an animal</h2>
 
         <label for="reporter">Your name</label>
@@ -213,7 +212,7 @@
           I understand that this is a demo application, not a confirmed adoption.
         </label>
         
-        <button class="button primary full-width" type="submit" onclick="submitAdoption()">
+        <button class="button primary full-width" type="submit">
           Submit Adoption Request
         </button>
         <p id="adoption-message" class="form-message" role="status"></p>
