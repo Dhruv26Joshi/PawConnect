@@ -60,16 +60,61 @@ const animals = [
 ];
 
 
-// 2. Display animals on the webpage
+// 2. Variables for website statistics
+let rescueCount = 0;
+let adoptionCount = 0;
+
+const rescueReports = [];
+const adoptionRequests = [];
+
+
+// 3. Update website statistics
+function updateStats() {
+
+    document.getElementById("animal-count").textContent =
+        animals.length;
+
+    document.getElementById("rescue").textContent =
+        rescueCount;
+
+    document.getElementById("adopt").textContent =
+        adoptionCount;
+}
+
+
+// 4. Display animal cards
 function displayAnimals(animalList) {
 
     const animalContainer = document.getElementById("animal-list");
 
     animalContainer.innerHTML = "";
 
+    if (animalList.length === 0) {
+
+        animalContainer.innerHTML =
+            "<p class='empty-message'>No animals found. Try another search.</p>";
+
+        return;
+    }
+
     for (let i = 0; i < animalList.length; i++) {
 
         const animal = animalList[i];
+
+        let buttonHTML = "";
+
+        if (animal.status === "Available") {
+
+            buttonHTML =
+                `<button class="adopt-button" data-id="${animal.id}">
+                    Adopt Me
+                </button>`;
+
+        } else {
+
+            buttonHTML =
+                `<button disabled>${animal.status}</button>`;
+        }
 
         animalContainer.innerHTML += `
             <div class="animal-card">
@@ -86,58 +131,35 @@ function displayAnimals(animalList) {
 
                 <p>Status: ${animal.status}</p>
 
-                ${
-                    animal.status === "Available"
-                    ? `<button onclick="selectAnimal(${animal.id})">
-                        Adopt Me
-                       </button>`
-                    : `<button disabled>${animal.status}</button>`
-                }
+                ${buttonHTML}
 
             </div>
         `;
     }
 
-    document.getElementById("animal-count").textContent =
-        animalList.length;
-}
+    // Add click events to adoption buttons
+    const buttons = animalContainer.querySelectorAll(".adopt-button");
 
+    for (let i = 0; i < buttons.length; i++) {
 
-// 3. Search animals by name or location
-function searchAnimals() {
+        buttons[i].addEventListener("click", function() {
 
-    const searchText = document
-        .getElementById("animalSearch")
-        .value.toLowerCase()
-        .trim();
+            selectAnimal(Number(buttons[i].getAttribute("data-id")));
 
-    const matchingAnimals = [];
-
-    for (let i = 0; i < animals.length; i++) {
-
-        const animal = animals[i];
-
-        if (
-            animal.name.toLowerCase().includes(searchText) ||
-            animal.location.toLowerCase().includes(searchText) ||
-            animal.type.toLowerCase().includes(searchText)
-        ) {
-            matchingAnimals.push(animal);
-        }
+        });
     }
-
-    displayAnimals(matchingAnimals);
 }
 
 
-// 4. Filter animals by type and availability
+// 5. Search and filter animals together
 function filterAnimals() {
 
-    const selectedType =
-        document.getElementById("animalType").value;
+    const searchText = document.getElementById("animalSearch")
+        .value.toLowerCase().trim();
 
-    const selectedStatus =
-        document.getElementById("animalStatus").value;
+    const selectedType = document.getElementById("animalType").value;
+
+    const selectedStatus = document.getElementById("animalStatus").value;
 
     const filteredAnimals = [];
 
@@ -145,15 +167,26 @@ function filterAnimals() {
 
         const animal = animals[i];
 
-        const typeMatches =
-            selectedType === "All" ||
-            animal.type === selectedType;
+        const nameMatch =
+            animal.name.toLowerCase().includes(searchText);
 
-        const statusMatches =
-            selectedStatus === "All" ||
-            animal.status === selectedStatus;
+        const locationMatch =
+            animal.location.toLowerCase().includes(searchText);
 
-        if (typeMatches && statusMatches) {
+        const typeMatch =
+            animal.type.toLowerCase().includes(searchText);
+
+        const searchMatch =
+            nameMatch || locationMatch || typeMatch;
+
+        const selectedTypeMatch =
+            selectedType === "All" || animal.type === selectedType;
+
+        const selectedStatusMatch =
+            selectedStatus === "All" || animal.status === selectedStatus;
+
+        if (searchMatch && selectedTypeMatch && selectedStatusMatch) {
+
             filteredAnimals.push(animal);
         }
     }
@@ -162,11 +195,10 @@ function filterAnimals() {
 }
 
 
-// 5. Select an animal for adoption
+// 6. Select an animal for adoption
 function selectAnimal(animalId) {
 
-    const adoptionDropdown =
-        document.getElementById("adopt-animal");
+    const adoptionDropdown = document.getElementById("adopt-animal");
 
     adoptionDropdown.value = animalId;
 
@@ -176,25 +208,75 @@ function selectAnimal(animalId) {
 }
 
 
-// 6. Submit an adoption request
-function submitAdoption() {
+// 7. Handle rescue report form
+const reportForm = document.getElementById("report-form");
+
+reportForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const reporter = document.getElementById("reporter").value.trim();
+
+    const animalType = document.getElementById("report-type").value;
+
+    const location = document.getElementById("location").value.trim();
+
+    const condition = document.getElementById("condition").value;
+
+    const message = document.getElementById("rescue-message");
+
+    if (reporter === "" || animalType === "" ||
+        location === "" || condition === "") {
+
+        message.textContent = "Please fill in all required details.";
+
+    } else {
+
+        const newReport = {
+            name: reporter,
+            type: animalType,
+            location: location,
+            condition: condition
+        };
+
+        rescueReports.push(newReport);
+
+        rescueCount++;
+
+        updateStats();
+
+        message.textContent =
+            "Your rescue report has been submitted successfully!";
+
+        reportForm.reset();
+    }
+});
+
+
+// 8. Handle adoption form
+const adoptionForm = document.querySelector(".adoption-form");
+
+adoptionForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
 
     const selectedId = Number(
         document.getElementById("adopt-animal").value
     );
+
+    const message = document.getElementById("adoption-message");
 
     let selectedAnimal = null;
 
     for (let i = 0; i < animals.length; i++) {
 
         if (animals[i].id === selectedId) {
+
             selectedAnimal = animals[i];
+
             break;
         }
     }
-
-    const message =
-        document.getElementById("adoption-message");
 
     if (selectedAnimal === null) {
 
@@ -207,14 +289,43 @@ function submitAdoption() {
 
     } else {
 
+        const newRequest = {
+            animalName: selectedAnimal.name,
+            status: "Submitted"
+        };
+
+        adoptionRequests.push(newRequest);
+
         selectedAnimal.status = "Adoption Pending";
 
-        message.textContent =
-            "Your adoption request has been submitted for " +
-            selectedAnimal.name + "!";
+        adoptionCount++;
+
+        updateStats();
 
         displayAnimals(animals);
-    }
-}
 
+        message.textContent =
+            "Your adoption request for " +
+            selectedAnimal.name +
+            " has been submitted successfully!";
+
+        adoptionForm.reset();
+    }
+});
+
+
+// 9. Connect search and filter controls
+document.getElementById("animalSearch")
+    .addEventListener("input", filterAnimals);
+
+document.getElementById("animalType")
+    .addEventListener("change", filterAnimals);
+
+document.getElementById("animalStatus")
+    .addEventListener("change", filterAnimals);
+
+
+// 10. Display animals when website opens
 displayAnimals(animals);
+
+updateStats();
