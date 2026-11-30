@@ -688,3 +688,37 @@ a {
         grid-template-columns: 1fr;
     }
 }
+
+/* Improved search and filter layout */
+
+.search-controls {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* Message when no animals are found */
+
+.empty-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 35px;
+    background: white;
+    border-radius: 12px;
+    color: #68756e;
+    font-size: 17px;
+}
+
+/* Make search controls responsive */
+
+@media (max-width: 600px) {
+
+    .search-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box,
+    .search-controls select {
+        width: 100%;
+    }
+}
