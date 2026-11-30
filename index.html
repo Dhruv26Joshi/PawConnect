@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <title>PawConnect | Rescue, Heal & Adopt</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+    <header>
+        <a href="#Home" class="logo"><span>♥</span> PawConnect</a>
+        <nav class="navlink">
+            <ul>
+                <li><a href="#Home"><i class="fa-solid fa-house"></i>Home</a></li>
+                <li><a href="#Report"><i class="fa-solid fa-triangle-exclamation"></i> Report an animal</a></li>
+                <li><a href="#Adopt"><i class="fa-solid fa-heart"></i> Adopt</a></li>
+                <li><a href="#Medical"><i class="fa-solid fa-stethoscope"></i>Medical Treatment</a></li>
+                <li><a href="#About"><i class="fa-solid fa-circle-info"></i> About</a></li>
+            </ul>
+        </nav>
+        <a class="button" href="#Report">Get Help</a>
+    </header>
+
+    <main>
+
+        <section class="hero" id="Home">
+
+            <div class="hero-content">
+                <p class="hero-label">A SECOND CHANCE STARTS HERE</p>
+                <h1>
+                    Every paw deserves<br>
+                    a place to call home.
+                </h1>
+                <p class="hero-description">
+                    From rescue and medical care to loving forever homes,
+                    together we can make a difference.
+                </p>
+
+
+            <div class="hero-buttons">
+            <a href="#Adopt" class="hero-btn primary-btn">
+                Find a Companion <span>→</span>
+            </a>
+
+            <a href="#Report" class="hero-btn secondary-btn">
+                Report an Animal
+            </a>
+            <div class="hero-note">♥ Rescue with compassion. Adopt with love.</div>
+            </div>
+
+            </div>
+            <div class="hero-image">
+                <img src="https://static.vecteezy.com/system/resources/thumbnails/069/536/992/small/adorable-white-puppy-sitting-outside-and-looking-curious-free-photo.jpg" alt="A rescued puppy looking hopefull">
+            </div>
+        </section>
+            <section class="animstats">
+                <div><strong id="animal-count">0</strong>Animals listed</div>
+                <div><strong id="rescue">0</strong>Rescue reports</div>
+                <div><strong id="adopt">0</strong>Adoption requests</div>
+            </section>
+
+            <section class="searchbar">
+
+    <div class="first">
+
+        <p class="p1-desciption">
+            FIND YOUR NEW BEST FRIEND
+        </p>
+
+        <h1>Meet our animals</h1>
+
+        <p class="p2-desciption">
+            Every adoption begins with getting to know each other.
+        </p>
+
+    </div>
+
+    <div class="search-controls">
+
+        <div class="search-box">
+            <span>⌕</span>
+            
+<input
+    type="text"
+    id="animalSearch"
+    placeholder="Search animals..."
+    oninput="searchAnimals()"
+>
+
+<select id="animalType" onchange="filterAnimals()">
+    <option value="All">All Animals</option>
+    <option value="Dog">Dogs</option>
+    <option value="Cat">Cats</option>
+</select>
+
+<select id="animalStatus" onchange="filterAnimals()">
+    <option value="All">All Status</option>
+    <option value="Available">Available</option>
+    <option value="Under Treatment">Under Treatment</option>
+    <option value="Adoption Pending">Adoption Pending</option>
+</select>
+    </div>
+    <div id="animal-list" class="animal-grid"></div>
+</section>
+
+<section class="form" id="Report">
+    <div class="form_intro">
+    <p class="form1">BE A PART OF THE SOLUTION</p>
+    <h2>Seen an animal in need?</h2>
+    <p class="form2">Report a stray or an animal that may need help.
+         Provide accurate details so a rescue organization can assess the situation.</p>
+    </div>
+
+
+    <form class="form-card">
+        <h2>Report an animal</h2>
+
+        <label for="reporter">Your name</label>
+        <input id="reporter" name="reporter" required maxlength="80"
+               placeholder="Enter your name">
+
+        <label for="contact">Contact number or email</label>
+        <input id="contact" name="contact" required maxlength="100"
+               placeholder="How can the organization contact you?">
+
+        <label for="report-type">Animal type</label>
+        <select id="report-type" name="type" required>
+          <option value="">Select animal</option>
+            <option value="dog">Dog</option>
+            <option value="cat">Cat</option>
+            <option value="bird">Bird</option>
+            <option value="cow">Cow</option>
+            <option value="sheep">Sheep</option>
+            <option value="horse">Horse</option>
+            <option value="other">Other</option>
+        </select>
+
+        <label for="location">Location of animal</label>
+        <input id="location" name="location" required maxlength="150"
+               placeholder="Area, landmark or locality">
+
+        <label for="condition">Observed condition</label>
+        <select id="condition" name="condition" required>
+          <option value="">Select condition</option>
+          <option>Appears healthy</option>
+          <option>Injured</option>
+          <option>Needs medical attention</option>
+          <option>Orphaned or abandoned</option>
+          <option>Other concern</option>
+        </select>
+
+        <label for="report-details">Additional details</label>
+        <textarea id="report-details" name="details" rows="3"
+                  maxlength="1000" placeholder="Describe what you observed"></textarea>
+
+        <button class="button primary full-width" type="submit">
+          Submit Rescue Report
+        </button>
+        <p id="rescue-message" class="form-message" role="status"></p>
+      </form>
+</section>
+
+<section class="Adoption" id="Adopt">
+    <div class="Adoption-intro">
+        <p class="Adoption1">START A NEW CHAPTER</p>
+        <h3>Adoption application</h3>
+        <p class="Adoption2">Every adoption begins with getting to know each other.
+            Please fill out the form below to start the process.</p>
+    </div>
+
+    <form class="form-card adoption-form">
+        <label for="adopter-name">Your full name</label>
+        <input id="adopter-name" name="name" required maxlength="80"
+               placeholder="Enter your full name">
+           
+        <label for="adopter-email">Email address</label>
+        <input id="adopter-email" name="email" type="email" required
+               placeholder="you@example.com">
+        
+    
+        <label for="adopter-contact">Contact number</label>
+        <input id="adopter-contact" name="contact" required maxlength="100"
+               placeholder="How can the organization contact you?">
+
+        <label for="adopt-animal">Choose an animal</label>
+        <select id="adopt-animal" name="animal" required>
+          <option value="">Select an available animal</option>
+        <option value="1">Bruno</option>
+        <option value="2">Milo</option>
+        <option value="3">Rocky</option>
+        <option value="4">Luna</option>
+        <option value="5">Sheru</option>
+        <option value="6">Coco</option>
+        </select>
+
+        <label for="home-type">Living arrangement</label>
+        <select id="home-type" name="home" required>
+          <option value="">Select your living arrangement</option>
+          <option>House</option>
+          <option>Apartment</option>
+          <option>Other</option>
+        </select>
+
+        <label for="adopter-address">Address</label>
+        <input id="adopter-address" name="address" required maxlength="200"
+               placeholder="Enter your address">
+        
+        <label class="check-label">
+          <input type="checkbox" id="adoption-agreement" required>
+          I understand that this is a demo application, not a confirmed adoption.
+        </label>
+        
+        <button class="button primary full-width" type="submit" onclick="submitAdoption()">
+          Submit Adoption Request
+        </button>
+        <p id="adoption-message" class="form-message" role="status"></p>
+      </form>
+</section>
+<section class="medical-section" id="Medical">
+
+    <div class="medical-intro">
+        <p class="medical-label">CARE BEYOND RESCUE</p>
+        <h2>Medical Treatment & Care</h2>
+        <p>
+            Every animal deserves access to proper medical attention.
+            Track animals receiving treatment and help us support
+            their recovery.
+        </p>
+    </div>
+
+    <div class="medical-grid">
+
+        <!-- Animal 1 -->
+        <div class="medical-card">
+            <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=600"
+                 alt="Dog receiving care">
+
+            <div class="medical-content">
+                <span class="medical-status ongoing">Under Treatment</span>
+                <h3>Rocky</h3>
+                <p><strong>Animal:</strong> Dog</p>
+                <p><strong>Condition:</strong> Injury recovery</p>
+                <p><strong>Clinic:</strong> City Veterinary Hospital</p>
+                <p><strong>Treatment:</strong> Veterinary check-ups</p>
+            </div>
+        </div>
+
+        <!-- Animal 2 -->
+        <div class="medical-card">
+            <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=600"
+                 alt="Cat receiving care">
+
+            <div class="medical-content">
+                <span class="medical-status recovering">Recovering</span>
+                <h3>Milo</h3>
+                <p><strong>Animal:</strong> Cat</p>
+                <p><strong>Condition:</strong> General weakness</p>
+                <p><strong>Clinic:</strong> Paw Care Veterinary Clinic</p>
+                <p><strong>Treatment:</strong> Regular monitoring</p>
+            </div>
+        </div>
+
+        <!-- Animal 3 -->
+        <div class="medical-card">
+            <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=600"
+                 alt="Dog receiving medical attention">
+
+            <div class="medical-content">
+                <span class="medical-status completed">Treatment Completed</span>
+                <h3>Coco</h3>
+                <p><strong>Animal:</strong> Dog</p>
+                <p><strong>Condition:</strong> Routine medical check</p>
+                <p><strong>Clinic:</strong> City Veterinary Hospital</p>
+                <p><strong>Treatment:</strong> Check-up completed</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="medical-help">
+        <h3>Know an animal that needs medical help?</h3>
+        <p>
+            Report an injured or sick stray animal so that
+            a rescue organization can assess its needs.
+        </p>
+
+        <a href="#Report" class="medical-btn">
+            Report an Animal <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+</section>
+<section class="about-section" id="About">
+      <span class="about1">OUR MISSION</span>
+      <h2>A kinder world for every animal.</h2>
+      <p>
+        StrayCare is a student web-development project designed to demonstrate
+        how digital tools can support animal rescue, treatment coordination
+        and responsible adoption.
+      </p>
+      <div class="mission-grid">
+        <article><span>♡</span><h3>Rescue</h3><p>Record sightings and concerns about stray animals.</p></article>
+        <article><span>✚</span><h3>Medical Care</h3><p>Show treatment statuses as illustrative demo data.</p></article>
+        <article><span>⌂</span><h3>Adoption</h3><p>Connect potential adopters with animals needing homes.</p></article>
+      </div>
+</main>
+<footer class="footer">
+    <h3>PawConnect | Stray Animal Rescue, Medical Treatment And Adoption System</h3>
+    <p>Group no 17</p>
+    <p>Front end developer: Dhruv Joshi, Roll no: RK4P26CMB53, Registeration No.: 12612340, Section: K4P26CM</p>
+    <p>Front end made using HTML5, CSS3 and JavaScript by Dhruv</p>
+    <p> Video Representation of the Website: <a href="#">Click here</a></p>
+    <script src="script.js"></script>
+</footer>
+</body>
+</html>
